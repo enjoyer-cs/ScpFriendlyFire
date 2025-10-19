@@ -9,7 +9,9 @@ public class ScpFfPlugin : Plugin<ScpFfConfig>
 {
     public const string VERSION = "0.1.0";
 
-    private Harmony _harmony { get; } = new Harmony("scpfriendlyfire.enjoyer-cs");
+    private Harmony _harmony { get; } = new("scpfriendlyfire.enjoyer-cs");
+
+    public static ScpFfConfig PluginConfig { get; private set; } = null!;
 
     public override string Name => "ScpFriendlyFire";
 
@@ -19,7 +21,7 @@ public class ScpFfPlugin : Plugin<ScpFfConfig>
 
     public override Version Version { get; } = new(VERSION);
 
-    public override Version RequiredApiVersion { get; } = new Version("1.1.3");
+    public override Version RequiredApiVersion { get; } = new("1.1.3");
 
     public override void Enable()
     {
@@ -29,5 +31,11 @@ public class ScpFfPlugin : Plugin<ScpFfConfig>
     public override void Disable()
     {
         _harmony.UnpatchAll();
+    }
+
+    public override void LoadConfigs()
+    {
+        base.LoadConfigs();
+        PluginConfig = Config ?? throw new NullReferenceException("Can't load config");
     }
 }
