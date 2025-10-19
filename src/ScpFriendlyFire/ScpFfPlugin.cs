@@ -1,4 +1,5 @@
-﻿using LabApi.Loader.Features.Plugins;
+﻿using HarmonyLib;
+using LabApi.Loader.Features.Plugins;
 using ScpFriendlyFire.Configs;
 using System;
 
@@ -7,6 +8,8 @@ namespace ScpFriendlyFire;
 public class ScpFfPlugin : Plugin<ScpFfConfig>
 {
     public const string VERSION = "0.1.0";
+
+    private Harmony _harmony { get; } = new Harmony("scpfriendlyfire.enjoyer-cs");
 
     public override string Name => "ScpFriendlyFire";
 
@@ -20,9 +23,11 @@ public class ScpFfPlugin : Plugin<ScpFfConfig>
 
     public override void Enable()
     {
+        _harmony.PatchAll();
     }
 
     public override void Disable()
     {
+        _harmony.UnpatchAll();
     }
 }
