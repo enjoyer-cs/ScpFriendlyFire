@@ -1,7 +1,9 @@
 ﻿using HarmonyLib;
 using PlayerRoles;
+using ScpFriendlyFire.Configs;
 using ScpFriendlyFire.Configs.Enums;
 using ScpFriendlyFire.Extensions;
+using System.Linq;
 
 namespace ScpFriendlyFire.Patches;
 
@@ -11,13 +13,19 @@ internal static class HitboxIsEnemyRolePatch
     private static bool Prefix(ref bool __result, RoleTypeId attackerRole, RoleTypeId victimRole)
     {
         if (!attackerRole.TryParseToFfRole(out FfRole attackerFfRole) ||
-            !victimRole.TryParseToFfRole(out FfRole victimFfRole) ||
-            !ScpFfPlugin.PluginConfig.SettingsForRoles.TryGetValue(attackerFfRole, out FfRole settings) &&
-            !ScpFfPlugin.PluginConfig.SettingsForRoles.TryGetValue(FfRole.All, out settings))
+            !victimRole.TryParseToFfRole(out FfRole victimFfRole))
             return true;
 
-        __result = settings.HasFlag(victimFfRole);
+        __result = ScpFfPlugin.PluginConfig.FriendlyFirePairs.Any(CheckFfPair) != ScpFfPlugin.PluginConfig.FfPairsBlackListMode;
         return false;
+
+        bool CheckFfPair(FfPair pair)
+        {
+            bool result = pair.Left.HasFlag(attackerFfRole) && pair.Right.HasFlag(victimFfRole) ||
+                          pair.Left.HasFlag(victimFfRole) && pair.Right.HasFlag(attackerFfRole);
+
+            return result;
+        }
     }
 }
 
@@ -26,6 +34,7 @@ internal static class HitboxIsEnemyHubPatch
 {
     private static bool Prefix(ref bool __result, ReferenceHub attacker, ReferenceHub victim)
     {
+        if (attacker.IsHost) return true;
         __result = HitboxIdentity.IsEnemy(attacker.GetRoleId(), victim.GetRoleId());
         return false;
     }

@@ -13,5 +13,4 @@ public enum FfRole
     Scp173 = 2 << 3,
     Scp3114 = 2 << 4,
     Scp939 = 2 << 5,
-    All = Scp049 | Scp0492 | Scp096 | Scp106 | Scp173 | Scp3114 | Scp939
 }
