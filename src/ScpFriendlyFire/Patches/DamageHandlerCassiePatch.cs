@@ -18,7 +18,8 @@ internal static class DamageHandlerCassiePatch
         Type[] types =
         [
             typeof(Scp049DamageHandler),
-            typeof(Scp3114DamageHandler)
+            typeof(Scp3114DamageHandler),
+            typeof(ScpDamageHandler)
         ];
 
         foreach (Type type in types)

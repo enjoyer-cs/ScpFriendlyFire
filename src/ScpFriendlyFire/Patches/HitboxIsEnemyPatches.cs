@@ -34,7 +34,8 @@ internal static class HitboxIsEnemyHubPatch
 {
     private static bool Prefix(ref bool __result, ReferenceHub attacker, ReferenceHub victim)
     {
-        if (attacker.IsHost) return true;
+        if (attacker.IsHost || attacker == victim) return true;
+
         __result = HitboxIdentity.IsEnemy(attacker.GetRoleId(), victim.GetRoleId());
         return false;
     }
